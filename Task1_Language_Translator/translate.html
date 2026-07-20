@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Translation Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 h-screen text-slate-100 font-sans flex flex-col justify-between selection:bg-indigo-500/30">
+
+    <!-- Premium Header Component -->
+    <header class="bg-slate-900/50 backdrop-blur-md border-b border-slate-800 p-5 shadow-xl flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+            <div class="bg-gradient-to-tr from-indigo-600 to-violet-500 p-2.5 rounded-xl shadow-lg shadow-indigo-500/20">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9-9c1.657 0 3 4.03 3 9s-1.343 9-3 9m0-18c-1.657 0-3 4.03-3 9s1.343 9 3 9m-9-9h18"></path></svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-black tracking-tight bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">LingoStudio AI</h1>
+                <p class="text-xs text-slate-400 font-medium">Neural Translation Hub</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2 bg-slate-800/40 px-3 py-1.5 rounded-lg border border-slate-700/50 text-xs text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+            <span>V2.4 Translation Engine</span>
+        </div>
+    </header>
+
+    <!-- Interactive Workstation Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-6 flex flex-col justify-center space-y-6">
+        
+        <!-- Controls & Dropdowns Panel Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-xs font-bold text-slate-500 tracking-wider uppercase pl-1">Source</span>
+                <select id="src-lang" class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-sm text-slate-300 focus:outline-none focus:border-indigo-500 transition duration-200 cursor-pointer w-full md:w-48">
+                    <option value="auto">Auto-Detect Language</option>
+                    <option value="en">English</option>
+                    <option value="ta">Tamil</option>
+                    <option value="hi">Hindi</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                </select>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="text-xs font-bold text-slate-500 tracking-wider uppercase pl-1">Target</span>
+                <select id="tgt-lang" class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-sm text-slate-300 focus:outline-none focus:border-indigo-500 transition duration-200 cursor-pointer w-full md:w-48">
+                    <option value="ta">Tamil</option>
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Translation Dual-Textcard Container -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 flex-1 min-h-[400px]">
+            
+            <!-- Input Terminal Card -->
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between focus-within:border-indigo-500/50 transition-colors duration-300 shadow-xl">
+                <textarea id="input-text" placeholder="Type or paste your content here..." 
+                    class="w-full flex-1 bg-transparent resize-none text-slate-100 placeholder-slate-500 text-base focus:outline-none focus:ring-0 leading-relaxed"></textarea>
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800/60 text-xs text-slate-500 font-mono">
+                    <span id="char-counter">0 / 5000 characters</span>
+                </div>
+            </div>
+
+            <!-- Output Display Card -->
+            <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl p-5 flex flex-col justify-between relative shadow-xl backdrop-blur-sm">
+                <div id="output-text" class="w-full flex-1 text-slate-300 text-base overflow-y-auto whitespace-pre-wrap leading-relaxed min-h-[150px]" placeholder="Translation will populate natively..."></div>
+                
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800/60">
+                    <span id="status-badge" class="text-xs text-slate-600 italic">Awaiting source string...</span>
+                    <!-- Copy Feature Module[cite: 1] -->
+                    <button id="copy-btn" class="p-2 bg-slate-800/50 hover:bg-slate-800 rounded-xl text-slate-400 hover:text-indigo-400 active:scale-95 transition-all border border-slate-700/40 flex items-center space-x-1.5 text-xs font-medium">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modern Dynamic Status Footer -->
+    <footer class="p-4 bg-slate-950 text-center text-xs text-slate-600 tracking-wide font-medium border-t border-slate-900">
+        CodeAlpha AI Engineering Portfolio &copy; 2026 &bull; Framework Deployment Task 1[cite: 1]
+    </footer>
+
+    <!-- Frontend Core Application Script Engine -->
+    <script>
+        const inputText = document.getElementById('input-text');
+        const outputText = document.getElementById('output-text');
+        const srcLang = document.getElementById('src-lang');
+        const tgtLang = document.getElementById('tgt-lang');
+        const charCounter = document.getElementById('char-counter');
+        const statusBadge = document.getElementById('status-badge');
+        const copyBtn = document.getElementById('copy-btn');
+
+        let debounceTimeout;
+
+        // Smart execution query mechanism (Fires 500ms after the user stops typing)
+        inputText.addEventListener('input', () => {
+            const currentLen = inputText.value.length;
+            charCounter.textContent = `${currentLen} / 5000 characters`;
+
+            clearTimeout(debounceTimeout);
+            if (!inputText.value.trim()) {
+                outputText.textContent = '';
+                statusBadge.textContent = 'Awaiting source string...';
+                return;
+            }
+
+            statusBadge.textContent = 'Typing detected... Processing...';
+            debounceTimeout = setTimeout(triggerTranslation, 500);
+        });
+
+        // Trigger updates automatically when language dropdowns shift
+        [srcLang, tgtLang].forEach(element => element.addEventListener('change', triggerTranslation));
+
+        // CORRECTED: Fixed the typo here from 'topic' to 'function'
+        async function triggerTranslation() {
+            const queryText = inputText.value.trim();
+            if (!queryText) return;
+
+            statusBadge.textContent = 'Translating via Neural API...';
+            
+            try {
+                const res = await fetch('http://127.0.0.1:8000/translate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: queryText,
+                        source_lang: srcLang.value,
+                        target_lang: tgtLang.value
+                    })
+                });
+                const data = await res.json();
+                
+                if(data.translated_text) {
+                    outputText.textContent = data.translated_text;
+                    statusBadge.textContent = 'Synchronized Engine Active';
+                } else if (data.error) {
+                    statusBadge.textContent = 'Translation pipeline exception error.';
+                }
+            } catch (err) {
+                statusBadge.textContent = 'Network communication failure error.';
+            }
+        }
+
+        // Action script handler to copy matching responses[cite: 1]
+        copyBtn.addEventListener('click', () => {
+            const targetString = outputText.textContent;
+            if(!targetString) return;
+            
+            navigator.clipboard.writeText(targetString).then(() => {
+                const btnSpan = copyBtn.querySelector('span');
+                btnSpan.textContent = 'Copied!';
+                copyBtn.classList.add('text-emerald-400', 'border-emerald-500/30');
+                
+                setTimeout(() => {
+                    btnSpan.textContent = 'Copy';
+                    copyBtn.classList.remove('text-emerald-400', 'border-emerald-500/30');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
